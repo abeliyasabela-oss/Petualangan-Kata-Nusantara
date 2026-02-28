@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Petualangan Kata Nusantara</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Animated Background */
+        .bg-animation {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .floating-element {
+            position: absolute;
+            opacity: 0.1;
+            animation: float 20s infinite ease-in-out;
+            font-size: 3rem;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-100px) rotate(180deg); }
+        }
+
+        /* Particles */
+        .particle {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: rgba(255,255,255,0.5);
+            border-radius: 50%;
+            animation: particle-rise 3s ease-out forwards;
+            pointer-events: none;
+        }
+
+        @keyframes particle-rise {
+            0% { transform: translateY(0) scale(1); opacity: 1; }
+            100% { transform: translateY(-200px) scale(0); opacity: 0; }
+        }
+
+        /* Main Container */
+        .game-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header */
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 20px;
+            animation: slideDown 0.8s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            margin-bottom: 10px;
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            opacity: 0.9;
+        }
+
+        /* Stats Bar */
+        .stats-bar {
+            display: flex;
+            justify-content: space-around;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            padding: 15px;
+            margin-bottom: 20px;
+            border: 2px solid rgba(255,255,255,0.2);
+            animation: slideUp 0.8s ease-out 0.2s both;
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .stat-item {
+            text-align: center;
+            color: white;
+        }
+
+        .stat-value {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #FFD700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            opacity: 0.8;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Level Progress */
+        .level-progress {
+            background: rgba(0,0,0,0.3);
+            height: 10px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #FFD700, #FFA500);
+            border-radius: 10px;
+            transition: width 0.5s ease;
+            box-shadow: 0 0 10px rgba(255,215,0,0.5);
+        }
+
+        /* Game Area */
+        .game-area {
+            background: rgba(255,255,255,0.95);
+            border-radius: 30px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            animation: zoomIn 0.8s ease-out 0.4s both;
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        /* Category Badge */
+        .category-badge {
+            background: linear-gradient(45deg, #FF6B6B, #EE5A6F);
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(238,90,111,0.4);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        /* Hint Section */
+        .hint-container {
+            text-align: center;
+            margin-bottom: 25px;
+            width: 100%;
+        }
+
+        .hint-icon {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .hint-text {
+            font-size: 1.3rem;
+            color: #444;
+            font-weight: 600;
+            line-height: 1.6;
+            background: linear-gradient(135deg, #667eea20, #764ba220);
+            padding: 20px;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+        }
+
+        /* Word Display */
+        .word-container {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .letter-box {
+            width: 60px;
+            height: 70px;
+            background: linear-gradient(145deg, #f0f0f0, #e0e0e0);
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 800;
+            color: #333;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border: 3px solid transparent;
+            text-transform: uppercase;
+        }
+
+        .letter-box.filled {
+            background: linear-gradient(145deg, #667eea, #764ba2);
+            color: white;
+            transform: scale(1.1);
+            border-color: #FFD700;
+            box-shadow: 0 5px 20px rgba(102,126,234,0.4);
+        }
+
+        .letter-box.correct {
+            animation: correctPulse 0.5s ease;
+            background: linear-gradient(145deg, #00C853, #00E676);
+        }
+
+        @keyframes correctPulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        /* Input Area */
+        .input-section {
+            width: 100%;
+            max-width: 500px;
+        }
+
+        .answer-input {
+            width: 100%;
+            padding: 15px 25px;
+            font-size: 1.2rem;
+            border: 3px solid #ddd;
+            border-radius: 50px;
+            text-align: center;
+            text-transform: uppercase;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            margin-bottom: 15px;
+            letter-spacing: 2px;
+        }
+
+        .answer-input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 20px rgba(102,126,234,0.3);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            box-shadow: 0 5px 20px rgba(102,126,234,0.4);
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102,126,234,0.5);
+        }
+
+        .btn-submit:active {
+            transform: translateY(0);
+        }
+
+        /* Power Ups */
+        .power-ups {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .power-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        .power-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .power-btn.hint { background: linear-gradient(45deg, #FFD700, #FFA500); color: #333; }
+        .power-btn.skip { background: linear-gradient(45deg, #FF6B6B, #EE5A6F); color: white; }
+        .power-btn.letter { background: linear-gradient(45deg, #00C853, #00E676); color: white; }
+
+        .power-btn:hover:not(:disabled) {
+            transform: translateY(-3px) scale(1.05);
+        }
+
+        /* Message Overlay */
+        .message-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            backdrop-filter: blur(5px);
+        }
+
+        .message-content {
+            background: white;
+            padding: 40px;
+            border-radius: 30px;
+            text-align: center;
+            animation: popIn 0.5s ease;
+            max-width: 400px;
+            width: 90%;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.5); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        .message-icon {
+            font-size: 5rem;
+            margin-bottom: 20px;
+        }
+
+        .message-title {
+            font-size: 2rem;
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .message-text {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .btn-continue {
+            padding: 15px 40px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        /* Start Screen */
+        .start-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            color: white;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .start-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.3);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 3px 3px 6px rgba(0,0,0,0.3), 0 0 20px rgba(255,215,0,0.5); }
+            to { text-shadow: 3px 3px 6px rgba(0,0,0,0.3), 0 0 40px rgba(255,215,0,0.8); }
+        }
+
+        .start-description {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            line-height: 1.8;
+        }
+
+        .btn-start {
+            padding: 20px 60px;
+            font-size: 1.3rem;
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            color: #333;
+            border: none;
+            border-radius: 50px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255,215,0,0.4);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .btn-start:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(255,215,0,0.6);
+        }
+
+        .features {
+            display: flex;
+            gap: 30px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .feature {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        /* Timer Bar */
+        .timer-container {
+            width: 100%;
+            height: 8px;
+            background: rgba(0,0,0,0.1);
+            border-radius: 10px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+
+        .timer-bar {
+            height: 100%;
+            background: linear-gradient(90deg, #00C853, #FFD700, #FF1744);
+            border-radius: 10px;
+            transition: width 1s linear;
+        }
+
+        /* Combo Text */
+        .combo-text {
+            position: absolute;
+            font-size: 2rem;
+            font-weight: 800;
+            color: #FFD700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            pointer-events: none;
+            animation: comboFloat 1s ease-out forwards;
+            z-index: 100;
+        }
+
+        @keyframes comboFloat {
+            0% { transform: scale(0.5) translateY(0); opacity: 0; }
+            20% { transform: scale(1.2) translateY(-20px); opacity: 1; }
+            100% { transform: scale(1) translateY(-50px); opacity: 0; }
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            .title { font-size: 1.8rem; }
+            .letter-box { width: 45px; height: 55px; font-size: 1.5rem; }
+            .start-title { font-size: 2.5rem; }
+            .game-area { padding: 20px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Background Animation -->
+    <div class="bg-animation" id="bgAnimation"></div>
+
+    <!-- Start Screen -->
+    <div class="start-screen" id="startScreen">
+        <h1 class="start-title">🏝️ Petualangan Kata Nusantara</h1>
+        <p class="start-description">
+            Jelajahi keindahan Indonesia melalui teka-teki kata yang menantang! 
+            Dari Sabang sampai Merauke, uji pengetahuanmu tentang budaya, kuliner, 
+            dan keajaiban Nusantara.
+        </p>
+        <button class="btn-start" onclick="startGame()">Mulai Petualangan</button>
+        <div class="features">
+            <div class="feature">
+                <div class="feature-icon">🎯</div>
+                <div>100+ Level</div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🏆</div>
+                <div>Reward System</div>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">🎵</div>
+                <div>Sound Effects</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Game -->
+    <div class="game-container" id="gameContainer" style="display: none;">
+        <div class="header">
+            <h1 class="title">🏝️ Petualangan Kata Nusantara</h1>
+            <p class="subtitle">Tebak kata-kata dari berbagai penjuru Indonesia!</p>
+        </div>
+
+        <div class="stats-bar">
+            <div class="stat-item">
+                <div class="stat-value" id="levelDisplay">1</div>
+                <div class="stat-label">Level</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="scoreDisplay">0</div>
+                <div class="stat-label">Skor</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="streakDisplay">0</div>
+                <div class="stat-label">Streak</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-value" id="hintsDisplay">3</div>
+                <div class="stat-label">Hints</div>
+            </div>
+        </div>
+
+        <div class="level-progress">
+            <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+        </div>
+
+        <div class="game-area">
+            <div class="category-badge" id="categoryBadge">Kuliner</div>
+            
+            <div class="timer-container">
+                <div class="timer-bar" id="timerBar" style="width: 100%"></div>
+            </div>
+
+            <div class="hint-container">
+                <div class="hint-icon" id="hintIcon">🍜</div>
+                <div class="hint-text" id="hintText">
+                    Makanan khas Padang yang terkenal dengan kuah santan dan daging yang empuk...
+                </div>
+            </div>
+
+            <div class="word-container" id="wordContainer">
+                <!-- Letter boxes will be generated here -->
+            </div>
+
+            <div class="input-section">
+                <input type="text" class="answer-input" id="answerInput" 
+                       placeholder="Ketik jawabanmu di sini..." maxlength="20">
+                <button class="btn-submit" onclick="checkAnswer()">Jawab!</button>
+            </div>
+
+            <div class="power-ups">
+                <button class="power-btn hint" onclick="useHint()" id="hintBtn">
+                    💡 Hint (-50 poin)
+                </button>
+                <button class="power-btn letter" onclick="revealLetter()" id="letterBtn">
+                    🔤 Buka Huruf (-100 poin)
+                </button>
+                <button class="power-btn skip" onclick="skipLevel()" id="skipBtn">
+                    ⏭️ Lewati (-200 poin)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Message Overlay -->
+    <div class="message-overlay" id="messageOverlay">
+        <div class="message-content">
+            <div class="message-icon" id="messageIcon">🎉</div>
+            <h2 class="message-title" id="messageTitle">Benar!</h2>
+            <p class="message-text" id="messageText">Kamu berhasil menebak dengan tepat!</p>
+            <button class="btn-continue" onclick="closeMessage()">Lanjutkan</button>
+        </div>
+    </div>
+
+    <script>
+        // Game Data - Indonesian Themed Words
+        const gameData = [
+            // Level 1-10: Kuliner
+            { word: "RENDANG", category: "Kuliner", hint: "Makanan khas Padang yang terkenal dengan kuah santan dan daging yang empuk. Dijuluki makanan terenak di dunia!", icon: "🥩" },
+            { word: "SATE", category: "Kuliner", hint: "Daging tusuk dengan bumbu kacang atau kecap. Ada Madura, Padang, dan Lilit dari Bali.", icon: "🍢" },
+            { word: "NASIGORENG", category: "Kuliner", hint: "Makanan nasi yang digoreng dengan kecap manis, telur, dan sayuran. Sangat populer di Indonesia!", icon: "🍳" },
+            { word: "GUDEG", category: "Kuliner", hint: "Makanan khas Yogyakarta dari nangka muda yang dimasak dengan santan dan gula kelapa.", icon: "🍲" },
+            { word: "PEMPEK", category: "Kuliner", hint: "Makanan khas Palembang dari ikan dan tepung sagu, disajikan dengan cuka pedas.", icon: "🐟" },
+            { word: "RAWON", category: "Kuiner", hint: "Sup daging khas Jawa Timur dengan kuah hitam dari kluwek.", icon: "🥣" },
+            { word: "SOTO", category: "Kuliner", hint: "Sup tradisional dengan berbagai macam varian: Betawi, Ayam, Madura, dan lainnya.", icon: "🍜" },
+            { word: "BAKSO", category: "Kuliner", hint: "Bola-bola daging yang disajikan dengan mie dan kuah kaldu. Favorit banyak orang!", icon: "🍜" },
+            { word: "KETOPRAK", category: "Kuliner", hint: "Makanan khas Jakarta dari tahu, ketupat, bihun, dengan bumbu kacang.", icon: "🥜" },
+            { word: "SOPBUNTUT", category: "Kuliner", hint: "Sup dari ekor sapi dengan kuah bening, khas Indonesia yang sangat gurih.", icon: "🍖" },
+
+            // Level 11-20: Tempat Wisata
+            { word: "BOROBUDUR", category: "Wisata", hint: "Candi Buddha terbesar di dunia, terletak di Magelang, Jawa Tengah.", icon: "🏛️" },
+            { word: "PRAMBANAN", category: "Wisata", hint: "Candi Hindu terindah di Indonesia dengan arsitektur tinggi menjulang.", icon: "🛕" },
+            { word: "RAJAAmpat", category: "Wisata", hint: "Surga bawah laut di Papua Barat dengan keindahan terumbu karang yang memukau.", icon: "🏝️" },
+            { word: "KOMODO", category: "Wisata", hint: "Pulau di NTT yang menjadi habitat satwa purba terbesar di dunia.", icon: "🦎" },
+            { word: "BROMO", category: "Wisata", hint: "Gunung berapi aktif di Jawa Timur dengan pemandangan matahari terbit yang epik.", icon: "🌋" },
+            { word: "TOBA", category: "Wisata", hint: "Danau vulkanik terbesar di dunia, terletak di Sumatera Utara.", icon: "🏞️" },
+            { word: "PULAUBALI", category: "Wisata", hint: "Pulau Dewata yang terkenal dengan pantai, sawah terasering, dan budayanya.", icon: "🏖️" },
+            { word: "WAYANG", category: "Budaya", hint: "Seni pertunjukan bayangan khas Jawa yang menggunakan kulit kerbau.", icon: "🎭" },
+            { word: "BATIK", category: "Budaya", hint: "Kain tradisional Indonesia dengan motif khas yang menjadi warisan dunia UNESCO.", icon: "👘" },
+            { word: "GAMELAN", category: "Budaya", hint: "Ansambel musik tradisional Jawa dan Bali dengan instrumen perkusi.", icon: "🎼" },
+
+            // Level 21-30: Flora Fauna
+            { word: "ORANGUTAN", category: "Fauna", hint: "Primata besar berbulu merah yang hanya ada di hutan Kalimantan dan Sumatera.", icon: "🦧" },
+            { word: "KOMODO", category: "Fauna", hint: "Kadal raksasa purba yang hanya ada di Indonesia.", icon: "🦎" },
+            { word: "CENDRAWASIH", category: "Fauna", hint: "Burung surga dari Papua dengan bulu warna-warni yang indah.", icon: "🦜" },
+            { word: "RAFFLESIA", category: "Flora", hint: "Bunga terbesar di dunia yang mekar di hutan Sumatera.", icon: "🌺" },
+            { word: "ANGGREK", category: "Flora", hint: "Bunga nasional Indonesia yang memiliki ribuan varietas.", icon: "🌸" },
+            { word: "HARIMAU", category: "Fauna", hint: "Kucing besar terbesar ketiga di dunia, habitatnya di Sumatera.", icon: "🐅" },
+            { word: "GAJAH", category: "Fauna", hint: "Mamalia besar dari Sumatera yang hampir punah.", icon: "🐘" },
+            { word: "BADAK", category: "Fauna", hint: "Hewan bertanduk satu atau dua yang langka di Ujung Kulon.", icon: "🦏" },
+            { word: "BANTENG", category: "Fauna", hint: "Sapi liar asli Indonesia yang menjadi maskot PT. Freeport.", icon: "🐂" },
+            { word: "MERAK", category: "Fauna", hint: "Burung dengan ekor indah yang bisa dikembangkan, simbol keindahan.", icon: "🦚" },
+
+            // Level 31-40: Sejarah & Pahlawan
+            { word: "SOEKARNO", category: "Pahlawan", hint: "Presiden pertama Indonesia yang memproklamasikan kemerdekaan.", icon: "👨‍✈️" },
+            { word: "HATTA", category: "Pahlawan", hint: "Bapak Koperasi Indonesia yang bersama Soekarno memproklamasikan kemerdekaan.", icon: "👨‍💼" },
+            { word: "KARTINI", category: "Pahlawan", hint: "Ibu Emansipasi Wanita Indonesia yang lahir di Jepara.", icon: "👩" },
+            { word: "DIPONEGORO", category: "Pahlawan", hint: "Pangeran dari Jawa yang memimpin perang melawan Belanda.", icon: "⚔️" },
+            { word: "SUDIRMAN", category: "Pahlawan", hint: "Panglima Besar TNI pertama yang terkenal dengan strategi gerilyanya.", icon: "🎖️" },
+            { word: "RAKARTINI", category: "Pahlawan", hint: "Wanita pahlawan dari Aceh yang berperang melawan Belanda.", icon: "⚔️" },
+            { word: "PATTIMURA", category: "Pahlawan", hint: "Kapitan dari Maluku yang melawan monopoli VOC.", icon: "⚓" },
+            { word: "IMBONJOL", category: "Pahlawan", hint: "Pahlawan dari Minangkabau yang melawan Belanda.", icon: "🗡️" },
+            { word: "SISINGAMANGARAJA", category: "Pahlawan", hint: "Raja spiritual Batak yang melawan penjajahan Belanda.", icon: "👑" },
+            { word: "DEWANTARA", category: "Pahlawan", hint: "Bapak Pendidikan Indonesia yang mendirikan Taman Siswa.", icon: "📚" },
+
+            // Level 41-50: Umum & Tradisi
+            { word: "PANCASILA", category: "Ideologi", hint: "Dasar negara Indonesia yang terdiri dari lima sila.", icon: "🇮🇩" },
+            { word: "GARUDA", category: "Simbol", hint: "Lambang negara Indonesia dengan semboyan Bhinneka Tunggal Ika.", icon: "🦅" },
+            { word: "BHINNEKA", category: "Semboyan", hint: "Tunggal Ika - Berbeda-beda tetapi tetap satu jua.", icon: "🤝" },
+            { word: "NKRI", category: "Politik", hint: "Negara Kesatuan Republik Indonesia.", icon: "🏛️" },
+            { word: "UPACARA", category: "Tradisi", hint: "Kegiatan resmi yang dilakukan pada hari-hari khusus seperti 17 Agustus.", icon: "🎌" },
+            { word: "SILAT", category: "Olahraga", hint: "Seni bela diri tradisional Indonesia yang menjadi cabang olahraga internasional.", icon: "🥋" },
+            { word: "WAYANGGOLEK", category: "Budaya", hint: "Wayang dari Jawa Barat yang terbuat dari kayu dan dimainkan dengan tongkat.", icon: "🎎" },
+            { word: "LENGGER", category: "Tarian", hint: "Tarian tradisional dari Banyumas yang dilakukan oleh penari berpasangan.", icon: "💃" },
+            { word: "SAMAN", category: "Tarian", hint: "Tarian dari Aceh yang dilakukan secara berkelompok dengan tepukan tangan.", icon: "👏" },
+            { word: "KECAK", category: "Tarian", hint: "Tarian dari Bali dengan suara 'cak cak cak' dan api.", icon: "🔥" }
+        ];
+
+        // Game State
+        let currentLevel = 0;
+        let score = 0;
+        let streak = 0;
+        let hints = 3;
+        let timer = 60;
+        let timerInterval;
+        let revealedLetters = [];
+        let gameActive = false;
+
+        // Audio Context for Sound Effects
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        const audioCtx = new AudioContext();
+
+        // Sound Effects
+        function playSound(type) {
+            const oscillator = audioCtx.createOscillator();
+            const gainNode = audioCtx.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioCtx.destination);
+            
+            switch(type) {
+                case 'correct':
+                    oscillator.frequency.setValueAtTime(523.25, audioCtx.currentTime); // C5
+                    oscillator.frequency.setValueAtTime(659.25, audioCtx.currentTime + 0.1); // E5
+                    oscillator.frequency.setValueAtTime(783.99, audioCtx.currentTime + 0.2); // G5
+                    gainNode.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.5);
+                    oscillator.start(audioCtx.currentTime);
+                    oscillator.stop(audioCtx.currentTime + 0.5);
+                    break;
+                case 'wrong':
+                    oscillator.frequency.setValueAtTime(200, audioCtx.currentTime);
+                    oscillator.frequency.exponentialRampToValueAtTime(100, audioCtx.currentTime + 0.3);
+                    gainNode.gain.setValueAtTime(0.3, audioCtx.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                    oscillator.start(audioCtx.currentTime);
+                    oscillator.stop(audioCtx.currentTime + 0.3);
+                    break;
+                case 'click':
+                    oscillator.frequency.setValueAtTime(800, audioCtx.currentTime);
+                    gainNode.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.1);
+                    oscillator.start(audioCtx.currentTime);
+                    oscillator.stop(audioCtx.currentTime + 0.1);
+                    break;
+                case 'win':
+                    // Arpeggio
+                    [523.25, 659.25, 783.99, 1046.50].forEach((freq, i) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.frequency.value = freq;
+                        gain.gain.setValueAtTime(0.2, audioCtx.currentTime + i * 0.1);
+                        gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + i * 0.1 + 0.3);
+                        osc.start(audioCtx.currentTime + i * 0.1);
+                        osc.stop(audioCtx.currentTime + i * 0.1 + 0.3);
+                    });
+                    break;
+            }
+        }
+
+        // Initialize Background Animation
+        function initBackground() {
+            const bg = document.getElementById('bgAnimation');
+            const elements = ['🏝️', '🌺', '🦜', '🌴', '⛰️', '🏛️', '🎭', '🌾'];
+            
+            for (let i = 0; i < 15; i++) {
+                const el = document.createElement('div');
+                el.className = 'floating-element';
+                el.textContent = elements[Math.floor(Math.random() * elements.length)];
+                el.style.left = Math.random() * 100 + '%';
+                el.style.top = Math.random() * 100 + '%';
+                el.style.animationDelay = Math.random() * 20 + 's';
+                el.style.animationDuration = (15 + Math.random() * 10) + 's';
+                bg.appendChild(el);
+            }
+        }
+
+        // Start Game
+        function startGame() {
+            playSound('click');
+            document.getElementById('startScreen').style.display = 'none';
+            document.getElementById('gameContainer').style.display = 'flex';
+            initBackground();
+            loadLevel();
+        }
+
+        // Load Level
+        function loadLevel() {
+            if (currentLevel >= gameData.length) {
+                showMessage('🏆', 'Selamat!', 'Kamu telah menyelesaikan semua level! Kamu adalah master Petualangan Kata Nusantara!', true);
+                return;
+            }
+
+            const data = gameData[currentLevel];
+            revealedLetters = new Array(data.word.length).fill(false);
+            
+            // Update UI
+            document.getElementById('levelDisplay').textContent = currentLevel + 1;
+            document.getElementById('categoryBadge').textContent = data.category;
+            document.getElementById('hintIcon').textContent = data.icon;
+            document.getElementById('hintText').textContent = data.hint;
+            document.getElementById('answerInput').value = '';
+            
+            // Create letter boxes
+            const container = document.getElementById('wordContainer');
+            container.innerHTML = '';
+            
+            for (let i = 0; i < data.word.length; i++) {
+                const box = document.createElement('div');
+                box.className = 'letter-box';
+                box.id = `letter-${i}`;
+                box.textContent = '';
+                container.appendChild(box);
+            }
+
+            // Reset timer
+            clearInterval(timerInterval);
+            timer = 60;
+            updateTimer();
+            timerInterval = setInterval(updateTimer, 1000);
+            
+            gameActive = true;
+            updateProgress();
+        }
+
+        // Update Timer
+        function updateTimer() {
+            timer--;
+            const percentage = (timer / 60) * 100;
+            document.getElementById('timerBar').style.width = percentage + '%';
+            
+            if (timer <= 0) {
+                clearInterval(timerInterval);
+                gameActive = false;
+                playSound('wrong');
+                showMessage('⏰', 'Waktu Habis!', `Jawabannya adalah: ${gameData[currentLevel].word}`, false);
+            }
+        }
+
+        // Check Answer
+        function checkAnswer() {
+            if (!gameActive) return;
+            
+            const input = document.getElementById('answerInput').value.toUpperCase().replace(/\s/g, '');
+            const correct = gameData[currentLevel].word.toUpperCase();
+            
+            if (input === correct) {
+                handleCorrect();
+            } else {
+                handleWrong();
+            }
+        }
+
+        // Handle Correct Answer
+        function handleCorrect() {
+            clearInterval(timerInterval);
+            gameActive = false;
+            playSound('correct');
+            
+            // Calculate score
+            const timeBonus = timer * 10;
+            const streakBonus = streak * 50;
+            const levelScore = 100 + timeBonus + streakBonus;
+            score += levelScore;
+            streak++;
+            
+            // Reveal all letters with animation
+            const word = gameData[currentLevel].word;
+            for (let i = 0; i < word.length; i++) {
+                setTimeout(() => {
+                    const box = document.getElementById(`letter-${i}`);
+                    box.textContent = word[i];
+                    box.classList.add('filled', 'correct');
+                }, i * 100);
+            }
+            
+            // Show combo text
+            if (streak > 1) {
+                showComboText(`🔥 ${streak}x Streak!`);
+            }
+            
+            updateStats();
+            
+            setTimeout(() => {
+                playSound('win');
+                showMessage('🎉', 'Benar!', `+${levelScore} poin!${streak > 1 ? ` (Streak bonus: +${streakBonus})` : ''}`, false);
+            }, word.length * 100 + 500);
+        }
+
+        // Handle Wrong Answer
+        function handleWrong() {
+            playSound('wrong');
+            streak = 0;
+            updateStats();
+            
+            const input = document.getElementById('answerInput');
+            input.style.animation = 'shake 0.5s';
+            input.value = '';
+            
+            setTimeout(() => {
+                input.style.animation = '';
+            }, 500);
+            
+            // Show hint that answer is wrong
+            showComboText('❌ Salah!');
+        }
+
+        // Show Combo Text
+        function showComboText(text) {
+            const gameArea = document.querySelector('.game-area');
+            const combo = document.createElement('div');
+            combo.className = 'combo-text';
+            combo.textContent = text;
+            combo.style.left = '50%';
+            combo.style.top = '50%';
+            combo.style.transform = 'translate(-50%, -50%)';
+            gameArea.appendChild(combo);
+            
+            setTimeout(() => combo.remove(), 1000);
+        }
+
+        // Use Hint
+        function useHint() {
+            if (hints > 0 && score >= 50) {
+                hints--;
+                score -= 50;
+                playSound('click');
+                updateStats();
+                
+                // Reveal random letter
+                const word = gameData[currentLevel].word;
+                const unrevealed = [];
+                for (let i = 0; i < word.length; i++) {
+                    if (!revealedLetters[i]) unrevealed.push(i);
+                }
+                
+                if (unrevealed.length > 0) {
+                    const randomIndex = unrevealed[Math.floor(Math.random() * unrevealed.length)];
+                    revealedLetters[randomIndex] = true;
+                    const box = document.getElementById(`letter-${randomIndex}`);
+                    box.textContent = word[randomIndex];
+                    box.classList.add('filled');
+                }
+            } else {
+                showComboText(hints <= 0 ? 'Hint habis!' : 'Poin tidak cukup!');
+            }
+        }
+
+        // Reveal Letter
+        function revealLetter() {
+            if (score >= 100) {
+                score -= 100;
+                playSound('click');
+                updateStats();
+                
+                const word = gameData[currentLevel].word;
+                const unrevealed = [];
+                for (let i = 0; i < word.length; i++) {
+                    if (!revealedLetters[i]) unrevealed.push(i);
+                }
+                
+                if (unrevealed.length > 0) {
+                    const randomIndex = unrevealed[Math.floor(Math.random() * unrevealed.length)];
+                    revealedLetters[randomIndex] = true;
+                    const box = document.getElementById(`letter-${randomIndex}`);
+                    box.textContent = word[randomIndex];
+                    box.classList.add('filled');
+                }
+            } else {
+                showComboText('Poin tidak cukup!');
+            }
+        }
+
+        // Skip Level
+        function skipLevel() {
+            if (score >= 200) {
+                score -= 200;
+                streak = 0;
+                playSound('click');
+                updateStats();
+                clearInterval(timerInterval);
+                currentLevel++;
+                loadLevel();
+            } else {
+                showComboText('Poin tidak cukup!');
+            }
+        }
+
+        // Update Stats
+        function updateStats() {
+            document.getElementById('scoreDisplay').textContent = score;
+            document.getElementById('streakDisplay').textContent = streak;
+            document.getElementById('hintsDisplay').textContent = hints;
+            
+            // Update button states
+            document.getElementById('hintBtn').disabled = hints <= 0 || score < 50;
+            document.getElementById('letterBtn').disabled = score < 100;
+            document.getElementById('skipBtn').disabled = score < 200;
+        }
+
+        // Update Progress Bar
+        function updateProgress() {
+            const progress = ((currentLevel) / gameData.length) * 100;
+            document.getElementById('progressFill').style.width = progress + '%';
+        }
+
+        // Show Message
+        function showMessage(icon, title, text, isFinal) {
+            document.getElementById('messageIcon').textContent = icon;
+            document.getElementById('messageTitle').textContent = title;
+            document.getElementById('messageText').textContent = text;
+            document.getElementById('messageOverlay').style.display = 'flex';
+            
+            if (isFinal) {
+                document.querySelector('.btn-continue').textContent = 'Main Lagi';
+                document.querySelector('.btn-continue').onclick = resetGame;
+            }
+        }
+
+        // Close Message
+        function closeMessage() {
+            document.getElementById('messageOverlay').style.display = 'none';
+            currentLevel++;
+            loadLevel();
+        }
+
+        // Reset Game
+        function resetGame() {
+            currentLevel = 0;
+            score = 0;
+            streak = 0;
+            hints = 3;
+            document.getElementById('messageOverlay').style.display = 'none';
+            document.querySelector('.btn-continue').textContent = 'Lanjutkan';
+            document.querySelector('.btn-continue').onclick = closeMessage;
+            loadLevel();
+        }
+
+        // Enter key to submit
+        document.getElementById('answerInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkAnswer();
+            }
+        });
+
+        // Shake animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes shake {
+                0%, 100% { transform: translateX(0); }
+                25% { transform: translateX(-10px); }
+                75% { transform: translateX(10px); }
+            }
+        `;
+        document.head.appendChild(style);
+
+        // Initialize
+        initBackground();
+    </script>
+</body>
+</html>
